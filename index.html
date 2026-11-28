@@ -1,18 +1,342 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HADROH MIC TRIGGER</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MODUL BASS HADROH PRO — Studio Trigger</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#172554 0,#070b18 38%,#030712 100%);color:#fff;font-family:Arial,system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:14px}.head,.card{background:linear-gradient(145deg,#111827cc,#0b1220ee);backdrop-filter:blur(10px);border:1px solid #334155;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 10px 30px #0005}.head{background:linear-gradient(135deg,#4c1d95,#0f766e 55%,#1d4ed8);border-color:#60a5fa;padding:20px}.head h1{margin:0;font-size:25px}.sub,.info,.field label{color:#cbd5e1;font-size:11px}.sub{margin-top:6px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{background:linear-gradient(135deg,#334155,#1e293b);color:#fff;border:1px solid #64748b;padding:10px 13px;border-radius:11px;cursor:pointer;box-shadow:0 4px 12px #0004}.btn:hover{filter:brightness(1.18)}.btn:active,.pad:active{transform:scale(.97)}.green{background:linear-gradient(135deg,#16a34a,#047857);border-color:#4ade80}.red{background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#fb7185}.blue{background:linear-gradient(135deg,#2563eb,#4338ca);border-color:#60a5fa}.purple{background:linear-gradient(135deg,#9333ea,#c026d3);border-color:#e879f9}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field{min-width:140px;flex:1;background:linear-gradient(145deg,#111827,#0f172a);border:1px solid #26364f;border-radius:12px;padding:10px}.field label{display:block;margin-bottom:6px}.field input,.field select{width:100%;background:#020617;color:#fff;border:1px solid #475569;border-radius:9px;padding:8px}.value{font-size:11px;color:#67e8f9;margin-top:4px;font-weight:bold}.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad{height:125px;color:#fff;cursor:pointer;border-radius:18px;border:1px solid #64748b;box-shadow:inset 0 0 30px #0004,0 8px 20px #0005}.pad:nth-child(1){background:linear-gradient(145deg,#7f1d1d,#dc2626,#451a03)}.pad:nth-child(2){background:linear-gradient(145deg,#92400e,#f59e0b,#78350f)}.pad:nth-child(3){background:linear-gradient(145deg,#064e3b,#059669,#164e63)}.pad.on{box-shadow:0 0 0 3px #fff,0 0 35px #38bdf8}.pad b{font-size:24px}.pad small{display:block;color:#e2e8f0;margin-top:6px}.meter{height:16px;background:#020617;border:1px solid #475569;border-radius:20px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#eab308,#f97316,#ef4444,#ec4899,#a855f7)}.latency{display:inline-block;margin-top:8px;padding:6px 9px;border:1px solid #22d3ee;border-radius:9px;color:#67e8f9;background:#082f49;font-size:10px}.status{padding:9px;background:linear-gradient(90deg,#0f172a,#111827);border-radius:9px;border:1px solid #475569;font-size:12px}.monitor{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.monitor>div{padding:12px;border-radius:14px;border:1px solid #334155;background:linear-gradient(145deg,#111827,#020617)}.monitor strong{font-size:24px;color:#67e8f9}.savebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.badge{padding:6px 9px;border-radius:999px;font-size:10px;border:1px solid #475569;background:#111827;color:#cbd5e1}@media(max-width:700px){.grid{grid-template-columns:1fr}.pads{grid-template-columns:1fr}.monitor{grid-template-columns:1fr}}
 </style><style>
 .copyright{margin:18px auto 8px;text-align:center;font-size:12px;letter-spacing:.8px;color:#b8c7ff;opacity:.9;padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);text-shadow:0 0 10px rgba(80,160,255,.35)}
 .copyright strong{color:#fff;font-weight:800} 
 </style>
+
+<style id="premium-elegant-theme">
+:root{color-scheme:dark;--gold:#f6c85b;--gold2:#ffe7a3;--navy:#030a1c;--panel:#081832}
+body{background:radial-gradient(ellipse at 14% -10%,#173b75 0%,transparent 34%),radial-gradient(ellipse at 90% 0%,#30205b 0%,transparent 28%),linear-gradient(145deg,#020617,#06142b 55%,#030817)!important;color:#f8fafc}
+.wrap{max-width:1420px;padding:clamp(10px,2vw,28px)}
+.head{position:relative;overflow:hidden;border:1px solid #d8ae55!important;border-radius:24px!important;padding:clamp(20px,3vw,34px)!important;background:linear-gradient(110deg,#07162f 0%,#102c57 50%,#17143c 100%)!important;box-shadow:0 18px 55px #0008,inset 0 1px #fff2!important}
+.head:after{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-190px;border:1px solid #f6c85b55;border-radius:50%;box-shadow:0 0 0 25px #f6c85b0b,0 0 0 55px #f6c85b08}
+.head h1{font-size:clamp(24px,4vw,38px);letter-spacing:.4px;color:#fff;text-shadow:0 2px 22px #f6c85b55}
+.sub{font-size:12px!important;letter-spacing:1.2px;text-transform:uppercase;color:#e7c978!important}
+.card{border:1px solid #b6c9e533!important;border-radius:20px!important;background:linear-gradient(145deg,#0b1d38ee,#061127f5)!important;box-shadow:0 12px 34px #0006,inset 0 1px #ffffff12!important;padding:clamp(14px,2vw,22px)!important}
+.card h2{color:#f5d47c;font-size:clamp(16px,2vw,21px);letter-spacing:.25px;margin:0 0 16px}
+.btn{border:1px solid #c9d7ed42!important;border-radius:12px!important;background:linear-gradient(145deg,#172e50,#0a1830)!important;box-shadow:0 5px 16px #0004,inset 0 1px #fff1!important;transition:.18s ease}
+.btn:hover{border-color:#f6c85b!important;box-shadow:0 0 18px #f6c85b20!important}
+.btn.green{background:linear-gradient(135deg,#b88b2c,#f6d477)!important;color:#171006!important;border-color:#ffe6a1!important;font-weight:800}
+.btn.red{background:linear-gradient(135deg,#842e45,#491a2b)!important;border-color:#d8788f!important}
+.btn.blue{background:linear-gradient(135deg,#234e87,#142e5b)!important}
+.btn.purple{background:linear-gradient(135deg,#563c91,#33205f)!important}
+.field{background:linear-gradient(145deg,#0c203d,#07152a)!important;border-color:#b8cce126!important;border-radius:14px!important}
+.field label{color:#c8d6ed!important;font-size:12px}
+.field input,.field select{background:#030b1b!important;border-color:#42577a!important;accent-color:#f6c85b}
+.value{color:#f5d47c!important}
+.pad{height:clamp(100px,14vw,150px);border-radius:20px!important;position:relative;overflow:hidden;box-shadow:inset 0 0 30px #0005,0 12px 25px #0006!important}
+.pad:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff22;pointer-events:none}
+.pad:nth-child(1){background:radial-gradient(circle at 50% 20%,#f87171,#8c203b 65%,#260d23)!important}
+.pad:nth-child(2){background:radial-gradient(circle at 50% 20%,#ffdf85,#9a641c 65%,#321d0a)!important}
+.pad:nth-child(3){background:radial-gradient(circle at 50% 20%,#70e4c2,#126b66 65%,#092a38)!important}
+.pad b{font-size:clamp(21px,3vw,30px);letter-spacing:1px;text-shadow:0 2px 12px #0007}
+.pad small{font-size:12px}
+.pad.on{outline:2px solid #ffe6a1;box-shadow:0 0 30px #f6c85b65!important}
+.meter{height:18px;border-color:#526b91;background:#020817}
+.meter i{background:linear-gradient(90deg,#22d3ee,#60a5fa,#b78cff,#f6c85b)!important}
+.latency{border-color:#f6c85b66!important;background:#251d0d!important;color:#ffe6a1!important}
+.status{background:#030b1c!important;border-color:#c4d5ee2b!important;color:#dce8fa}
+.monitor>div{background:linear-gradient(145deg,#102544,#061127)!important;border-color:#d3e1f025!important}
+.monitor strong{color:#f6d477!important}
+.badge{background:#101f38!important;border-color:#f6c85b55!important;color:#e8d49a!important}
+input[type=range]{accent-color:#f6c85b}
+.copyright{color:#c8d4e8!important;border-color:#f6c85b2b!important}
+@media(max-width:700px){.pads{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}.pad{height:104px!important}.pad b{font-size:19px}.pad small{font-size:10px}.monitor{grid-template-columns:repeat(3,minmax(0,1fr))!important}.monitor strong{font-size:20px}.head h1{font-size:24px}}
+@media(max-width:430px){.monitor{grid-template-columns:1fr!important}.pad{height:94px!important}.wrap{padding:9px}.row .btn{padding:9px 10px;font-size:12px}}
+</style>
+
+<style id="simple-bright-rgb">
+:root{color-scheme:dark}
+body{background:#080d1b!important;background-image:radial-gradient(ellipse at 10% 0%,#163d73 0%,transparent 35%),radial-gradient(ellipse at 95% 12%,#3c145d 0%,transparent 30%)!important}
+.wrap{max-width:1200px!important;padding:12px!important}
+.head{padding:20px!important;border-radius:18px!important;background:linear-gradient(110deg,#101d3c,#18234b)!important;border:1px solid #36d9ff!important;box-shadow:0 0 18px #00c8ff20!important}
+.head:after{display:none!important}
+.head h1{font-size:clamp(22px,3vw,32px)!important;text-shadow:0 0 14px #00d9ff55!important}
+.sub{color:#a8f4ff!important;letter-spacing:.5px!important;text-transform:none!important}
+.card{padding:15px!important;margin-bottom:10px!important;border-radius:15px!important;background:#101a30!important;border:1px solid #35466a!important;box-shadow:0 5px 18px #0004!important;backdrop-filter:none!important}
+.card h2{color:#fff!important;font-size:17px!important;margin-bottom:13px!important}
+.btn{padding:9px 12px!important;border-radius:10px!important;background:#1b2945!important;border:1px solid #53698e!important;box-shadow:none!important}
+.btn.green{background:linear-gradient(120deg,#00e5ff,#00e676)!important;color:#03131a!important;border:0!important}
+.btn.red{background:linear-gradient(120deg,#ff426d,#ff7b36)!important;color:white!important;border:0!important}
+.btn.blue{background:linear-gradient(120deg,#2979ff,#00c8ff)!important;color:white!important;border:0!important}
+.btn.purple{background:linear-gradient(120deg,#a855f7,#ec4899)!important;color:white!important;border:0!important}
+.field{background:#0b1428!important;border:1px solid #293d60!important;border-radius:11px!important}
+.field label{color:#b9cbe7!important}
+.field input,.field select{background:#050b18!important;border:1px solid #30466c!important;accent-color:#00e5ff!important}
+.value{color:#00e5ff!important}
+.pad{height:clamp(90px,12vw,130px)!important;border-radius:14px!important;border:1px solid #ffffff35!important;box-shadow:inset 0 0 18px #0004!important}
+.pad:nth-child(1){background:linear-gradient(145deg,#087cff,#1734bb)!important}
+.pad:nth-child(2){background:linear-gradient(145deg,#00e676,#008d70)!important}
+.pad:nth-child(3){background:linear-gradient(145deg,#ffb300,#ff5e35)!important}
+.pad b{font-size:clamp(20px,3vw,27px)!important;text-shadow:0 2px 8px #0005!important}
+.pad small{font-size:11px!important}
+.pad.on{outline:3px solid #fff!important;box-shadow:0 0 24px #00e5ff!important}
+.meter{height:14px!important;border-color:#334c74!important}
+.meter i{background:linear-gradient(90deg,#00e5ff,#00e676,#ffeb3b,#ff4081,#a855f7)!important}
+.latency{background:#0a2030!important;color:#65f3ff!important;border-color:#00e5ff55!important}
+.status{background:#071020!important;border-color:#2c4265!important}
+.monitor>div{background:#0b172c!important;border-color:#344968!important}
+.monitor strong{color:#00e5ff!important}
+.badge{background:#101f37!important;border-color:#3b5276!important}
+input[type=range]{accent-color:#00e5ff!important}
+.copyright{color:#9fc7ed!important;border-color:#31415e!important}
+.modebox{border:1px solid #3b5b82;background:linear-gradient(135deg,#101d32,#0b1424);padding:14px;border-radius:14px;margin:12px 0}.modebox select{width:100%;padding:12px;border-radius:10px;background:#101b2d;color:#fff;border:1px solid #54749a;font-weight:700}.sectiontag{grid-column:1/-1;padding:9px 12px;border-radius:9px;background:#162945;color:#9ed3ff;font-weight:800;letter-spacing:.5px;margin-top:8px}.field input[type=range]{width:100%;accent-color:#36b8ff;cursor:pointer}.field{padding:10px;border:1px solid #263b58;border-radius:10px;background:#0b1627}
+@media(max-width:700px){.pads{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pad{height:90px!important}.pad b{font-size:18px!important}.pad small{font-size:9px!important}.monitor{grid-template-columns:1fr!important}}
+</style>
+
+<style id="real-potentiometer-ui">
+/* Physical-style rotary potentiometers for every independent parameter */
+.field{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;min-height:148px!important;text-align:center!important;gap:8px!important}
+.field>label{display:block!important;width:100%;min-height:30px!important;text-align:center!important;font-weight:700!important;line-height:1.3!important}
+.field input[type=range]{display:none!important}
+.pot-control{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;touch-action:none;user-select:none;width:100%}
+.pot-knob{--angle:0deg;position:relative;width:68px;height:68px;flex:0 0 68px;border-radius:50%;border:2px solid #6d86a9;background:radial-gradient(circle at 34% 27%,#536783 0%,#253750 35%,#101c30 68%,#050b16 100%);box-shadow:inset 0 3px 7px #ffffff35,inset 0 -7px 12px #000b,0 5px 12px #0009,0 0 0 3px #071225;cursor:ns-resize;outline:none}
+.pot-knob:before{content:"";position:absolute;left:calc(50% - 2px);top:7px;width:4px;height:23px;border-radius:4px;background:linear-gradient(#fff,#42eaff);box-shadow:0 0 7px #35dfff;transform-origin:2px 27px;transform:rotate(var(--angle))}
+.pot-knob:after{content:"";position:absolute;inset:20px;border-radius:50%;border:1px solid #ffffff24;background:radial-gradient(circle at 35% 30%,#344968,#0b1425 75%);box-shadow:inset 0 1px 4px #000b}
+.pot-knob:focus-visible{outline:2px solid #f6d477;outline-offset:5px}
+.pot-scale{display:flex;justify-content:space-between;width:84px;color:#7f9aba;font-size:9px;line-height:1}
+.pot-value{font-size:12px;font-weight:800;color:#5feaff;min-height:15px;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.field{min-height:140px!important;padding:8px!important}.pot-knob{width:62px;height:62px;flex-basis:62px}.pot-knob:before{height:21px;transform-origin:2px 25px}}
+</style>
+
+<style id="potentiometer-compact-separated">
+/* Compact layout: each setting group stays clearly separated */
+.grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:7px!important;
+  align-items:stretch!important;
+}
+.sectiontag{
+  grid-column:1/-1!important;
+  margin-top:11px!important;
+  margin-bottom:0!important;
+  padding:7px 10px!important;
+  min-height:30px!important;
+  border-left:3px solid #38bdf8!important;
+  background:linear-gradient(90deg,#123052,#101d31)!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+}
+.field{
+  min-width:0!important;
+  min-height:112px!important;
+  padding:7px 5px!important;
+  gap:4px!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#101d30,#0a1423)!important;
+}
+.field>label{
+  min-height:28px!important;
+  margin:0!important;
+  font-size:10px!important;
+  line-height:1.25!important;
+  overflow-wrap:anywhere!important;
+}
+.pot-control{gap:3px!important}
+.pot-knob{
+  width:48px!important;
+  height:48px!important;
+  flex-basis:48px!important;
+  border-width:1.5px!important;
+}
+.pot-knob:before{
+  top:5px!important;
+  height:16px!important;
+  transform-origin:2px 19px!important;
+}
+.pot-knob:after{inset:14px!important}
+.pot-scale{width:62px!important;font-size:8px!important}
+.pot-value{font-size:10px!important;min-height:12px!important}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+  .field{min-height:106px!important;padding:6px 4px!important}
+  .sectiontag{font-size:10px!important;padding:7px 8px!important}
+  .pot-knob{width:46px!important;height:46px!important;flex-basis:46px!important}
+  .pot-knob:before{height:15px!important;transform-origin:2px 18px!important}
+  .pot-knob:after{inset:13px!important}
+}
+</style>
+
+
+<style id="premium-compact-potentiometers">
+/* Premium compact control deck — visual-only override, original audio logic retained */
+.card:has(.sectiontag) {
+  padding: 13px !important;
+  border: 1px solid rgba(103, 190, 235, .22) !important;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(18, 105, 151, .15), transparent 42%),
+    linear-gradient(145deg, rgba(13, 27, 46, .98), rgba(6, 14, 27, .98)) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+.card:has(.sectiontag) > h2 {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 12px !important;
+  padding:0 0 10px !important;
+  border-bottom:1px solid rgba(123, 190, 224, .17);
+  color:#e8f6ff !important;
+  font-size:15px !important;
+  letter-spacing:.25px;
+}
+.card:has(.sectiontag) .grid {
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:7px !important;
+  align-items:stretch !important;
+}
+.card:has(.sectiontag) .sectiontag {
+  display:flex !important;
+  align-items:center;
+  gap:7px;
+  grid-column:1/-1 !important;
+  min-height:27px !important;
+  margin:7px 0 0 !important;
+  padding:6px 9px !important;
+  border:1px solid rgba(72, 183, 224, .2) !important;
+  border-left:3px solid #43c6e8 !important;
+  border-radius:7px !important;
+  background:linear-gradient(90deg,rgba(20,69,96,.72),rgba(12,29,48,.55)) !important;
+  color:#aeeaff !important;
+  font-size:9px !important;
+  font-weight:850 !important;
+  letter-spacing:.8px !important;
+  line-height:1.2 !important;
+  text-transform:uppercase;
+}
+.card:has(.sectiontag) .field {
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  min-width:0 !important;
+  min-height:104px !important;
+  flex:initial !important;
+  gap:4px !important;
+  padding:7px 5px 6px !important;
+  overflow:hidden;
+  border:1px solid rgba(127,166,199,.18) !important;
+  border-radius:10px !important;
+  background:linear-gradient(150deg,rgba(26,43,65,.94),rgba(10,20,35,.98)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 4px 10px rgba(0,0,0,.15) !important;
+  transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.card:has(.sectiontag) .field:focus-within {
+  border-color:rgba(66,211,238,.65) !important;
+  box-shadow:0 0 0 2px rgba(43,190,224,.1),0 7px 15px rgba(0,0,0,.22) !important;
+}
+.card:has(.sectiontag) .field > label {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  width:100% !important;
+  min-height:25px !important;
+  margin:0 !important;
+  color:#c6d8e9 !important;
+  font-size:9px !important;
+  font-weight:700 !important;
+  line-height:1.2 !important;
+  text-align:center !important;
+  overflow-wrap:anywhere;
+}
+.card:has(.sectiontag) .field input[type=range] { display:none !important; }
+.card:has(.sectiontag) .pot-control {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  gap:2px !important;
+}
+.card:has(.sectiontag) .pot-knob {
+  width:43px !important;
+  height:43px !important;
+  flex:0 0 43px !important;
+  border:1px solid rgba(174,210,232,.55) !important;
+  border-radius:50% !important;
+  background:
+    radial-gradient(circle at 33% 24%,#526d87 0%,#263d57 30%,#13243a 61%,#081321 100%) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.23),
+    inset 0 -5px 8px rgba(0,0,0,.78),
+    0 3px 7px rgba(0,0,0,.55),
+    0 0 0 2px rgba(4,12,23,.8),
+    0 0 0 3px rgba(83,178,214,.12) !important;
+  cursor:ns-resize;
+}
+.card:has(.sectiontag) .pot-knob:before {
+  top:4px !important;
+  width:3px !important;
+  height:15px !important;
+  border-radius:4px !important;
+  background:linear-gradient(#fff,#72f1ff) !important;
+  box-shadow:0 0 6px rgba(80,226,255,.9) !important;
+  transform-origin:1.5px 18px !important;
+}
+.card:has(.sectiontag) .pot-knob:after {
+  inset:12px !important;
+  border:1px solid rgba(255,255,255,.15) !important;
+  background:radial-gradient(circle at 35% 28%,#354c67,#0a1627 78%) !important;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.8) !important;
+}
+.card:has(.sectiontag) .pot-scale {
+  width:54px !important;
+  color:#7897b1 !important;
+  font-size:7px !important;
+  font-weight:700 !important;
+  letter-spacing:.5px;
+}
+.card:has(.sectiontag) .pot-value {
+  min-height:12px !important;
+  color:#70e6f4 !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  line-height:1 !important;
+  text-shadow:0 0 8px rgba(60,214,235,.22);
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:900px) {
+  .card:has(.sectiontag) .grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+}
+@media(max-width:620px) {
+  .card:has(.sectiontag) { padding:10px !important; }
+  .card:has(.sectiontag) .grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important; }
+  .card:has(.sectiontag) .field { min-height:100px !important; padding:6px 4px 5px !important; }
+  .card:has(.sectiontag) .field > label { font-size:8px !important; min-height:24px !important; }
+}
+@media(max-width:390px) {
+  .card:has(.sectiontag) .grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .card:has(.sectiontag) .pot-knob { width:41px !important; height:41px !important; flex-basis:41px !important; }
+  .card:has(.sectiontag) .pot-knob:before { height:14px !important; transform-origin:1.5px 17px !important; }
+  .card:has(.sectiontag) .pot-knob:after { inset:11px !important; }
+}
+</style>
+
 </head><body><div class="wrap">
-<div class="head"><h1>🥁 HADROH MIC TRIGGER</h1><div class="sub">PUKUL MIC / SOUND CARD → L = BASS • R = DARBUKA</div></div>
-<div class="card"><h2>🎚️ Koneksi Mic / Soundcard</h2><div class="row"><button class="btn green" id="connect">🎤 Hubungkan Mic</button><button class="btn red" id="stop">■ Stop Mic</button><select id="input" style="background:#0a1220;color:#fff;border:1px solid #304564;padding:9px;border-radius:9px;flex:1"></select></div><div style="margin-top:12px"><label class="info">Level Mic</label><div class="meter"><i id="meter"></i></div></div><div class="latency">⚡ LOW LATENCY • L = BASS • R = DARBUKA</div></div>
-<div class="card"><h2>⚙️ Setting Deteksi Pukulan</h2><div class="grid">
-<div class="field"><label>Threshold Bass</label><input id="threshold" type="range" min=".0005" max=".2" step=".0005" value=".006"><div class="value" id="thresholdV"></div></div>
-<div class="field"><label>Cooldown Bass (ms)</label><input id="cooldown" type="range" min="10" max="250" step="5" value="25"><div class="value" id="cooldownV"></div></div>
-<div class="field"><label>Volume Bass</label><input id="bassVol" type="range" min="0" max="1.5" step=".01" value=".85"><div class="value" id="bassVolV"></div></div>
+<div class="head"><h1>🥁 MODUL BASS HADROH PRO</h1><div class="sub">PREMIUM STUDIO • DUAL MODE NATURAL / TRIGGER • L = BASS MIC • R = DARBUKA</div></div>
+<div class="card"><h2>🎚️ Koneksi Mic / Soundcard</h2><div class="row"><button class="btn green" id="connect">🎤 Hubungkan Mic</button><button class="btn red" id="stop">■ Stop Mic</button><select id="input" style="background:#0a1220;color:#fff;border:1px solid #304564;padding:9px;border-radius:9px;flex:1"></select></div><div style="margin-top:12px"><label class="info">Level Mic</label><div class="meter"><i id="meter"></i></div></div><div class="latency">⚡ LOW LATENCY • L = BASS MIC ASLI • R = DARBUKA</div><div class="info" style="margin-top:8px">Pilih mode NATURAL untuk suara asli mic atau TRIGGER untuk memicu suara JEK dari pukulan mic. Gunakan headphone untuk mencegah feedback.</div></div>
+<div class="card"><h2>🎛️ Mode Bass Mic</h2><div class="modebox"><label for="bassMode"><b>PILIH CARA KERJA BASS</b></label><select id="bassMode"><option value="natural" selected>MIC NATURAL — suara asli mic diproses</option><option value="trigger">TRIGGER — pukulan mic memicu suara JEK</option></select><div class="info" style="margin-top:9px">NATURAL: suara bass asli dari mic keluar melalui EQ, compressor, dan gate. TRIGGER: mic hanya mendeteksi pukulan, lalu memainkan suara JEK aplikasi; suara mic bass langsung dimatikan agar tidak bertumpuk. Pilihan mode dapat diganti kapan saja.</div></div></div>
+<div class="card"><h2>⚙️ Setting Bass — Potensio Terpisah</h2><div class="grid">
+<div class="sectiontag">🎚️ DETEKSI TRIGGER (aktif saat mode TRIGGER)</div>
+<div class="field"><label>Trigger Threshold / Ambang</label><input id="threshold" type="range" min=".0005" max=".2" step=".0005" value=".006"><div class="value" id="thresholdV"></div></div>
+<div class="field"><label>Trigger Sensitivity / Kepekaan</label><input id="bassSensitivity" type="range" min="0.5" max="8" step=".1" value="2.5"><div class="value" id="bassSensitivityV"></div></div>
+<div class="sectiontag">🎧 PEMROSESAN MIC NATURAL (aktif saat mode NATURAL)</div>
+<div class="field"><label>Noise Gate (0 = OFF)</label><input id="bassGate" type="range" min="0" max=".05" step=".0005" value=".001"><div class="value" id="bassGateV"></div></div>
+<div class="field"><label>Attack Gate (ms)</label><input id="bassGateAttack" type="range" min="1" max="100" step="1" value="8"><div class="value" id="bassGateAttackV"></div></div>
+<div class="field"><label>Release Gate (ms)</label><input id="bassGateRelease" type="range" min="20" max="1000" step="10" value="220"><div class="value" id="bassGateReleaseV"></div></div>
+<div class="field"><label>Hold Gate (ms)</label><input id="bassGateHold" type="range" min="0" max="1000" step="10" value="180"><div class="value" id="bassGateHoldV"></div></div>
+<div class="field"><label>Bass Mic Gain</label><input id="bassMicGain" type="range" min="0" max="3" step=".01" value="1"><div class="value" id="bassMicGainV"></div></div>
+<div class="field"><label>Low Frequency / Bass Body (Hz)</label><input id="bassLowFreq" type="range" min="40" max="250" step="5" value="110"><div class="value" id="bassLowFreqV"></div></div>
+<div class="field"><label>Trigger Retrigger / Cooldown (ms)</label><input id="cooldown" type="range" min="10" max="250" step="5" value="25"><div class="value" id="cooldownV"></div></div>
+<div class="sectiontag">🥁 KARAKTER SUARA JEK TRIGGER (aktif saat mode TRIGGER)</div>
+<div class="field"><label>Volume Bass Trigger</label><input id="bassVol" type="range" min="0" max="1.5" step=".01" value=".85"><div class="value" id="bassVolV"></div></div>
 <div class="field"><label>Decay Bass</label><input id="bassDecay" type="range" min=".08" max=".8" step=".01" value=".30"><div class="value" id="bassDecayV"></div></div>
 <div class="field"><label>Attack / Jek</label><input id="attack" type="range" min="0" max="1" step=".01" value=".65"><div class="value" id="attackV"></div></div>
 <div class="field"><label>Jek Sharp / Tajam</label><input id="jekSharp" type="range" min="0" max="1.5" step=".01" value=".85"><div class="value" id="jekSharpV"></div></div>
@@ -31,19 +355,19 @@
 </div><div class="row" style="margin-top:10px"><button class="btn blue" id="test">🔊 Test Bass</button><button class="btn purple" id="rollDarbuka">🥁 Test Rolling Darbuka</button><button class="btn" id="cal">🎯 Kalibrasi</button></div><div class="savebar"><button class="btn green" id="saveSettings">💾 Simpan Setting</button><button class="btn blue" id="loadSettings">↻ Muat Setting</button><button class="btn purple" id="exportSettings">⬇️ Simpan ke PC/HP</button><button class="btn" id="importSettings">⬆️ Ambil dari PC/HP</button><button class="btn red" id="resetSettings">↺ Reset</button><input id="settingsFile" type="file" accept="application/json,.json" hidden><span class="badge" id="saveStatus">Setting otomatis tersimpan</span></div></div>
 <div class="card"><h2>🥁 Suara Manual</h2><div class="pads"><button class="pad" id="bass"><b>JEK</b><small>Bass / Kick Hadroh</small></button><button class="pad" id="tam"><b>TAM</b><small>Tam Hadroh</small></button><button class="pad" id="darbuka"><b>DARBUKA</b><small>Sample Darbuka • R</small></button></div></div>
 <div class="card"><h2>🌈 Monitor Digital</h2><div class="monitor"><div><div class="info">Status</div><div class="status" id="status">Belum terhubung</div></div><div><div class="info">Bass L</div><div id="hits">0</div></div><div><div class="info">Darbuka R</div><div id="darbukaHits">0</div></div></div></div>
-<div class="card info">Keyboard: <b>1</b> JEK • <b>2</b> TAM • <b>3</b> DARBUKA. Suara mic tidak dimonitor ke speaker.</div></div>
+<div class="card info">Keyboard: <b>1</b> JEK • <b>2</b> TAM • <b>3</b> DARBUKA. Mode NATURAL meneruskan suara mic; mode TRIGGER menjadikan mic sensor pemicu JEK. Gunakan headphone untuk mencegah feedback.</div></div>
 
 <!-- Audio files are loaded as ordinary local files; this avoids a huge base64 string and keeps the app responsive. -->
 <audio id="darbukaAudio" preload="auto" src="darbuka-hit.wav"></audio><audio id="rollingAudio" preload="auto" src="darbuka-rolling-example.wav"></audio>
 <script>
 'use strict';
-const $=id=>document.getElementById(id); let ctx=null,master=null,stream=null,source=null,splitter=null,analyserL=null,analyserR=null,raf=null; let lastL=-1e9,lastR=-1e9,prevR=0,bassArmed=true,hits=0,darbukaHits=0; let rollingTimer=null,rollingBusy=false,detectorL=0,detectorR=0; let actualChannels=1;
-const controls=['threshold','cooldown','bassVol','bassDecay','attack','jekSharp','jekBody','jekPitch','jekTail','body','darbukaThreshold','darbukaCooldown','darbukaVol','rollingCount','rollingInterval','rollingVol','darbukaRolling','rollingMode'];
-function show(){controls.forEach(id=>{const e=$(id);if(!e)return;const v=e.value;const out=$(id+'V');if(!out)return;out.textContent=id==='threshold'?Number(v).toFixed(4):id==='jekPitch'?v+' Hz':id==='jekTail'?v+' s':id.includes('Cooldown')?v+' ms':(id==='rollingCount'?v+'x':id==='rollingInterval'?v+' ms':Math.round(+v*100)+'%')});}
+const $=id=>document.getElementById(id); let ctx=null,master=null,stream=null,source=null,splitter=null,analyserL=null,analyserR=null,raf=null; let lastL=-1e9,lastR=-1e9,prevR=0,bassArmed=true,hits=0,darbukaHits=0; let rollingTimer=null,rollingBusy=false,detectorL=0,detectorR=0; let actualChannels=1; let bassOut=null,bassHP=null,bassShelf=null,bassComp=null,bassGateGain=null,bassGateTimer=0,bassGateOpen=false;
+const controls=['bassMode','threshold','bassSensitivity','bassGate','bassGateAttack','bassGateRelease','bassGateHold','bassMicGain','bassLowFreq','cooldown','bassVol','bassDecay','attack','jekSharp','jekBody','jekPitch','jekTail','body','darbukaThreshold','darbukaCooldown','darbukaVol','rollingCount','rollingInterval','rollingVol','darbukaRolling','rollingMode'];
+function show(){controls.forEach(id=>{const e=$(id);if(!e)return;const v=e.value;const out=$(id+'V');if(!out)return;out.textContent=id==='threshold'||id==='bassGate'?Number(v).toFixed(4):id==='jekPitch'||id==='bassLowFreq'?v+' Hz':id==='jekTail'?v+' s':id.toLowerCase().includes('cooldown')||id.toLowerCase().includes('attack')||id.toLowerCase().includes('release')||id.toLowerCase().includes('hold')?v+' ms':id==='bassSensitivity'?Number(v).toFixed(1)+'x':(id==='rollingCount'?v+'x':id==='rollingInterval'?v+' ms':Math.round(+v*100)+'%')});}
 function saveSettings(auto=false){const data={};controls.forEach(id=>{const e=$(id);if(e)data[id]=e.value;});localStorage.setItem('hadrohMixerSettingsV5',JSON.stringify(data));$('saveStatus').textContent=auto?'✓ Setting tersimpan otomatis':'✓ Setting disimpan';}
 function loadSettings(){try{const d=JSON.parse(localStorage.getItem('hadrohMixerSettingsV5')||'null');if(!d)return;controls.forEach(id=>{if(d[id]!==undefined&&$(id))$(id).value=d[id]});show();$('saveStatus').textContent='✓ Setting dimuat';}catch(e){}}
 function resetSettings(){localStorage.removeItem('hadrohMixerSettingsV5');location.reload()}
-function exportSettings(){const data={version:6,app:'HADROH MIC TRIGGER',savedAt:new Date().toISOString(),settings:{}};controls.forEach(id=>{const e=$(id);if(e)data.settings[id]=e.value});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='HADROH_MIXER_SETTING_JEK_JEK.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('saveStatus').textContent='✓ File setting tersimpan ke PC/HP'}
+function exportSettings(){const data={version:7,app:'HADROH BASS DUAL MODE',savedAt:new Date().toISOString(),settings:{}};controls.forEach(id=>{const e=$(id);if(e)data.settings[id]=e.value});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='HADROH_MIXER_SETTING_JEK_JEK.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('saveStatus').textContent='✓ File setting tersimpan ke PC/HP'}
 function importSettings(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result);const d=raw.settings||raw;controls.forEach(id=>{if(d[id]!==undefined&&$(id))$(id).value=d[id]});show();saveSettings(false);$('saveStatus').textContent='✓ Setting dari PC/HP dimuat'}catch(e){$('saveStatus').textContent='⚠️ File setting tidak valid'}};r.readAsText(file)}
 controls.forEach(id=>$(id).addEventListener('input',()=>{show();saveSettings(true)}));show();loadSettings();
 $('saveSettings').onclick=()=>saveSettings(false);$('loadSettings').onclick=loadSettings;$('resetSettings').onclick=resetSettings;$('exportSettings').onclick=exportSettings;$('importSettings').onclick=()=>$('settingsFile').click();$('settingsFile').onchange=e=>importSettings(e.target.files[0]);
@@ -115,15 +439,25 @@ async function connect(){
     // Tidak memonitor mic ke speaker. Analisa dilakukan tanpa menyambungkan source ke destination.
     splitter=ctx.createChannelSplitter(Math.max(2,actualChannels));
     source.connect(splitter);
+    // Jalur audio BASS MIC ASLI: tidak membuat/memicu sample JEK. Audio kanal L diproses lalu dikeluarkan ke speaker.
+    bassHP=ctx.createBiquadFilter(); bassHP.type='highpass'; bassHP.frequency.value=28; bassHP.Q.value=.707;
+    bassShelf=ctx.createBiquadFilter(); bassShelf.type='lowshelf'; bassShelf.frequency.value=+$('bassLowFreq').value; bassShelf.gain.value=3;
+    bassComp=ctx.createDynamicsCompressor(); bassComp.threshold.value=-20; bassComp.knee.value=18; bassComp.ratio.value=3; bassComp.attack.value=.004; bassComp.release.value=.18;
+    bassGateGain=ctx.createGain(); bassGateGain.gain.value=+$('bassGate').value>0?0:1;
+    bassOut=ctx.createGain(); bassOut.gain.value=$('bassMode').value==='natural'?+$('bassMicGain').value:0;
+    splitter.connect(bassHP,0); bassHP.connect(bassShelf); bassShelf.connect(bassComp); bassComp.connect(bassGateGain); bassGateGain.connect(bassOut); bassOut.connect(master);
     analyserL=ctx.createAnalyser(); analyserL.fftSize=2048; analyserL.smoothingTimeConstant=0;
     analyserR=ctx.createAnalyser(); analyserR.fftSize=2048; analyserR.smoothingTimeConstant=0;
     splitter.connect(analyserL,0);
     splitter.connect(analyserR,actualChannels>=2?1:0);
-    $('status').textContent=actualChannels>=2?`STEREO AKTIF — L = BASS • R = DARBUKA (${actualChannels} ch)`:`MIC MONO — BASS AKTIF (${actualChannels} ch)`;
+    $('status').textContent=$('bassMode').value==='trigger'?'TRIGGER AKTIF • MIC MENDETEKSI PUKULAN':(actualChannels>=2?`STEREO AKTIF — L = BASS MIC NATURAL • R = DETEKSI DARBUKA (${actualChannels} ch)`:`MIC MONO — BASS MIC NATURAL AKTIF (${actualChannels} ch)`);
     $('meter').style.width='0%';
+    // Decode sample Darbuka lebih awal agar pukulan pertama tidak menunggu proses decode.
+    try{await Promise.all([loadBuffer('hit'),loadBuffer('rolling')]);}catch(preloadError){console.warn('Audio preload:',preloadError)}
     if(raf)cancelAnimationFrame(raf);
     detectLoop();
-    await devices();
+    await 
+devices();
   }catch(e){$('status').textContent='Gagal: '+(e?.message||e)}
 }
 function stop(){
@@ -132,6 +466,7 @@ function stop(){
   if(analyserL){try{analyserL.disconnect()}catch(e){}analyserL=null}
   if(analyserR){try{analyserR.disconnect()}catch(e){}analyserR=null}
   if(source){try{source.disconnect()}catch(e){}source=null}
+  [bassHP,bassShelf,bassComp,bassGateGain,bassOut].forEach(n=>{if(n){try{n.disconnect()}catch(e){}}});bassHP=bassShelf=bassComp=bassGateGain=bassOut=null;bassGateOpen=false;bassGateTimer=0;
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   clearRolling(); actualChannels=1; lastL=-1e9;lastR=-1e9;prevR=0;bassArmed=true;detectorL=0;detectorR=0;
   if(ctx){try{ctx.close()}catch(e){}}
@@ -154,17 +489,61 @@ function readDetector(analyser){
 function detectLoop(){
   if(!ctx||!analyserL)return;
   const L=readDetector(analyserL), R=readDetector(analyserR); detectorL=L.det;detectorR=R.det;
-  const th=Math.max(0.00005,+$('threshold').value), cd=Math.max(0,+$('cooldown').value)/1000, now=performance.now()/1000;
-  // Threshold bekerja langsung terhadap level mic yang terukur. Hysteresis mencegah double-trigger.
-  if(bassArmed && detectorL>=th && now-lastL>=cd){lastL=now;hits++;bassArmed=false;hitBass();flash('bass')}
-  if(detectorL<th*0.35)bassArmed=true;
+  const th=Math.max(0.00005,+$('threshold').value), sensitivity=+$('bassSensitivity').value, cd=Math.max(0,+$('cooldown').value)/1000, now=performance.now()/1000;
+  // Dua mode: NATURAL meneruskan suara mic asli; TRIGGER menggunakan mic sebagai sensor pemicu JEK.
+  const mode=$('bassMode').value;
+  const sensed=detectorL*sensitivity;
+  if(bassArmed && sensed>=th && now-lastL>=cd){
+    lastL=now;hits++;bassArmed=false;flash('bass');
+    if(mode==='trigger') hitBass();
+  }
+  if(sensed<th*.35)bassArmed=true;
+  // Noise gate bekerja pada jalur audio mic, bukan memicu sample. Gate OFF = suara mic lewat alami.
+  if(bassGateGain && mode==='natural'){
+    const gate=+$('bassGate').value, open=gate<=0 || detectorL>=gate;
+    if(open){bassGateOpen=true;bassGateTimer=now+(+$('bassGateHold').value/1000);bassGateGain.gain.setTargetAtTime(1,ctx.currentTime,Math.max(.001,+$('bassGateAttack').value/3000));}
+    else if(bassGateOpen && now>=bassGateTimer){bassGateOpen=false;bassGateGain.gain.setTargetAtTime(0,ctx.currentTime,Math.max(.01,+$('bassGateRelease').value/3000));}
+    if(gate<=0)bassGateGain.gain.setTargetAtTime(1,ctx.currentTime,.01);
+  }
+  if(bassOut)bassOut.gain.setTargetAtTime(mode==='natural'?+$('bassMicGain').value:0,ctx.currentTime,.008);
+  if(bassShelf)bassShelf.frequency.setTargetAtTime(+$('bassLowFreq').value,ctx.currentTime,.02);
   $('meter').style.width=Math.min(100,Math.max(0,20*Math.log10(Math.max(detectorL,0.00001)/0.00001)))+'%';
   $('hits').textContent=hits;
-  $('status').textContent=`MIC AKTIF • L ${detectorL.toFixed(5)} • TH ${th.toFixed(5)}${actualChannels>=2?' • R '+detectorR.toFixed(5):''}`;
+  $('status').textContent=`${mode==='trigger'?'TRIGGER JEK':'MIC NATURAL'} • L ${detectorL.toFixed(5)} • DET ${sensed.toFixed(5)} • TH ${th.toFixed(5)}${actualChannels>=2?' • R '+detectorR.toFixed(5):''}`;
   raf=requestAnimationFrame(detectLoop);
 }
 async function devices(){try{const ds=await navigator.mediaDevices.enumerateDevices();$('input').innerHTML='';ds.filter(d=>d.kind==='audioinput').forEach(d=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||'Mic / Soundcard';$('input').appendChild(o)})}catch(e){}}
+// Setiap parameter range ditampilkan sebagai potensio putar individual.
+(function initRotaryPotentiometers(){
+  const ranges=[...document.querySelectorAll('.field input[type="range"]')];
+  ranges.forEach(input=>{
+    if(input.dataset.potReady) return;
+    input.dataset.potReady='1';
+    const field=input.closest('.field');
+    const wrap=document.createElement('div'); wrap.className='pot-control';
+    const knob=document.createElement('div'); knob.className='pot-knob'; knob.tabIndex=0; knob.setAttribute('role','slider');
+    knob.setAttribute('aria-label',field.querySelector('label')?.textContent.trim()||input.id);
+    knob.setAttribute('aria-valuemin',input.min);knob.setAttribute('aria-valuemax',input.max);
+    const scale=document.createElement('div');scale.className='pot-scale';scale.innerHTML='<span>MIN</span><span>MAX</span>';
+    const val=document.createElement('div');val.className='pot-value';
+    input.insertAdjacentElement('beforebegin',wrap);wrap.append(knob,scale,val);
+    const min=Number(input.min||0),max=Number(input.max||100),step=Number(input.step||1);
+    const clamp=v=>Math.min(max,Math.max(min,v));
+    const set=v=>{let n=clamp(v);if(step>0)n=min+Math.round((n-min)/step)*step;input.value=String(Number(n.toFixed(6)));input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));};
+    const sync=()=>{const n=Number(input.value),pct=(n-min)/(max-min||1),angle=-135+pct*270;knob.style.setProperty('--angle',angle+'deg');knob.setAttribute('aria-valuenow',input.value);val.textContent=field.querySelector('.value')?.textContent||input.value;};
+    input.addEventListener('input',sync);sync();
+    let startY=0,startValue=0,dragging=false;
+    knob.addEventListener('pointerdown',e=>{dragging=true;startY=e.clientY;startValue=Number(input.value);knob.setPointerCapture(e.pointerId);e.preventDefault();});
+    knob.addEventListener('pointermove',e=>{if(!dragging)return;const range=max-min;set(startValue+(startY-e.clientY)/150*range);});
+    const end=()=>{dragging=false;};knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);
+    knob.addEventListener('wheel',e=>{e.preventDefault();set(Number(input.value)+(e.deltaY<0?step:-step)*Math.max(1,Math.round(Math.abs(e.deltaY)/100)));},{passive:false});
+    knob.addEventListener('keydown',e=>{if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','PageUp','PageDown','Home','End'].includes(e.key)){e.preventDefault();let n=Number(input.value);if(e.key==='Home')n=min;else if(e.key==='End')n=max;else n+=(['ArrowUp','ArrowRight'].includes(e.key)?step:-step)*(e.key.startsWith('Page')?10:1);set(n);}});
+    const observer=new MutationObserver(sync);const output=field.querySelector('.value');if(output)observer.observe(output,{childList:true,characterData:true,subtree:true});
+  });
+})();
+
 $('connect').onclick=connect;$('stop').onclick=stop;$('bass').onclick=async()=>{await audio();hitBass();flash('bass')};$('tam').onclick=async()=>{await audio();hitTam();flash('tam')};$('darbuka').onclick=async()=>{await audio();hitDarbuka();flash('darbuka');$('status').textContent='DARBUKA manual aktif'};$('test').onclick=async()=>{await audio();hitBass();flash('bass')};$('rollDarbuka').onclick=async()=>{await audio();startRolling();$('status').textContent='Rolling Darbuka aktif'};$('cal').onclick=()=>{if(!analyserL){$('status').textContent='Hubungkan mic dulu';return} let samples=[];for(let i=0;i<10;i++)samples.push(readDetector(analyserL).det);const avg=samples.reduce((a,b)=>a+b,0)/samples.length;const th=Math.max(0.00005,Math.min(0.2,avg*4));$('threshold').value=th.toFixed(5);show();saveSettings(false);$('status').textContent='Kalibrasi selesai • Threshold '+th.toFixed(5)};$('darbukaRolling').onchange=()=>{if($('darbukaRolling').value==='off')clearRolling()};
+$('bassMode').onchange=()=>{if(bassOut)bassOut.gain.setTargetAtTime($('bassMode').value==='natural'?+$('bassMicGain').value:0,ctx.currentTime,.008);$('status').textContent=$('bassMode').value==='trigger'?'MODE TRIGGER: pukulan mic memicu JEK':'MODE NATURAL: suara asli mic diproses';saveSettings(true)};
 document.addEventListener('keydown',async e=>{if(e.repeat)return;if(e.key==='1'){await audio();hitBass();flash('bass')}if(e.key==='2'){await audio();hitTam();flash('tam')}if(e.key==='3'){await audio();hitDarbuka();flash('darbuka')}});devices();
 </script><footer class="copyright">© 2026 <strong>Powered @bayuprojectone</strong></footer>
 </body></html>
