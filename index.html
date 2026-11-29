@@ -319,10 +319,111 @@ input[type=range]{accent-color:#00e5ff!important}
 }
 </style>
 
+
+<style id="realistic-full-rgb-potentiometers">
+/* RGB professional mixer potentiometers — visual layer only */
+@keyframes potRgbCycle {
+  0% { filter:hue-rotate(0deg); }
+  100% { filter:hue-rotate(360deg); }
+}
+@keyframes potRgbPulse {
+  0%,100% { opacity:.72; }
+  50% { opacity:1; }
+}
+.card:has(.sectiontag) .field{
+  border-color:rgba(76,220,255,.30)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(31,116,173,.24),transparent 65%),
+    linear-gradient(150deg,#182b46,#081426 78%)!important;
+  box-shadow:inset 0 1px 0 #ffffff20,0 5px 14px #0008!important;
+}
+.card:has(.sectiontag) .pot-control{gap:4px!important}
+.card:has(.sectiontag) .pot-knob{
+  width:54px!important;height:54px!important;flex:0 0 54px!important;
+  position:relative!important;isolation:isolate!important;
+  border:3px solid transparent!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(circle at 34% 25%,#8296ad 0%,#43566e 15%,#26384e 36%,#101c2d 68%,#050a13 100%) padding-box,
+    conic-gradient(from 0deg,#ff1744,#ff9100,#ffee00,#00e676,#00e5ff,#2979ff,#d500f9,#ff1744) border-box!important;
+  box-shadow:
+    inset 0 3px 5px #ffffff55,
+    inset 0 -7px 11px #000e,
+    0 4px 9px #000c,
+    0 0 5px #00e5ff,
+    0 0 12px #00e5ff99,
+    0 0 22px #d500f955!important;
+  animation:potRgbPulse 2.4s ease-in-out infinite!important;
+  cursor:ns-resize!important;
+}
+.card:has(.sectiontag) .pot-knob:before{
+  z-index:2!important;top:5px!important;left:calc(50% - 2px)!important;
+  width:4px!important;height:19px!important;
+  border-radius:5px!important;
+  background:linear-gradient(90deg,#fff,#dffaff 45%,#00e5ff)!important;
+  box-shadow:0 0 5px #fff,0 0 11px #00e5ff,0 0 17px #00e5ff!important;
+  transform-origin:2px 22px!important;
+}
+.card:has(.sectiontag) .pot-knob:after{
+  z-index:1!important;inset:15px!important;
+  border:1px solid #ffffff55!important;
+  background:
+    radial-gradient(circle at 32% 25%,#526b86 0%,#263b55 40%,#0a1525 82%)!important;
+  box-shadow:inset 0 2px 5px #ffffff35,inset 0 -3px 6px #000c,0 0 7px #00d9ff55!important;
+}
+.card:has(.sectiontag) .pot-knob:focus-visible{
+  outline:2px solid #fff!important;outline-offset:5px!important;
+}
+.card:has(.sectiontag) .pot-scale{
+  width:66px!important;color:#a8dfff!important;font-size:8px!important;
+  text-shadow:0 0 7px #00cfff99!important;
+}
+.card:has(.sectiontag) .pot-value{
+  color:#fff!important;font-size:11px!important;font-weight:900!important;
+  text-shadow:0 0 5px #00e5ff,0 0 12px #00bfff!important;
+}
+.card:has(.sectiontag) .field:focus-within .pot-knob{
+  box-shadow:inset 0 3px 5px #ffffff66,inset 0 -7px 11px #000e,
+  0 4px 9px #000c,0 0 8px #fff,0 0 18px #00e5ff,0 0 30px #d500f9!important;
+}
+@media(max-width:620px){
+  .card:has(.sectiontag) .pot-knob{width:49px!important;height:49px!important;flex-basis:49px!important}
+  .card:has(.sectiontag) .pot-knob:before{height:17px!important;transform-origin:2px 20px!important}
+  .card:has(.sectiontag) .pot-knob:after{inset:13px!important}
+  .card:has(.sectiontag) .pot-scale{width:60px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .card:has(.sectiontag) .pot-knob{animation:none!important}
+}
+
+/* ===== DARBUKA SEPARATE CONTROL / NO-DELAY ===== */
+.darbuka-card{border:1px solid #00e5ff!important;background:linear-gradient(145deg,#0a1830,#081225)!important;box-shadow:0 0 24px #00d9ff16,0 10px 30px #0006!important}
+.darbuka-card h2{font-size:clamp(19px,2.5vw,26px)!important;color:#7df7ff!important;text-shadow:0 0 12px #00e5ff55!important}
+.darbuka-card .sectiontag{font-size:14px!important;color:#fff!important;background:linear-gradient(90deg,#102d4d,#172b48)!important;border:1px solid #00e5ff55!important}
+.darbuka-card .field label{font-size:14px!important;font-weight:800!important;color:#eafcff!important;letter-spacing:.15px}
+.darbuka-card .value{font-size:13px!important;font-weight:900!important}
+.darbuka-card .pot-value{font-size:13px!important;color:#7df7ff!important;font-weight:900!important}
+.darbuka-card .pot-scale{font-size:10px!important;color:#bdefff!important}
+.darbuka-card .pot-knob{box-shadow:0 0 18px #00e5ff22,inset 0 0 12px #0008!important}
+.no-delay{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #00e5ff66;border-radius:999px;background:#06243a;color:#7df7ff;font-size:12px;font-weight:900;letter-spacing:.4px}
+.darbuka-note{margin:0 0 12px;color:#d9faff;font-size:13px;line-height:1.55}
+
+/* Collapsible settings panel: keep the performance controls visible */
+.settings-togglebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.settings-togglebar .btn{min-width:190px;min-height:42px;font-weight:900;letter-spacing:.2px}
+.settings-hint{font-size:12px;color:#a9c7e8}
+#settingsPanel[hidden]{display:none!important}
+#settingsPanel{animation:settingsReveal .18s ease-out}
+@keyframes settingsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.settings-togglebar{position:sticky;top:6px;z-index:20;padding:6px;border:1px solid #294665;border-radius:12px;background:#081426ed;backdrop-filter:blur(10px)}.settings-togglebar .btn{width:100%}.settings-hint{width:100%;text-align:center}}
+</style>
+
 </head><body><div class="wrap">
 <div class="head"><h1>🥁 MODUL BASS HADROH PRO</h1><div class="sub">PREMIUM STUDIO • DUAL MODE NATURAL / TRIGGER • L = BASS MIC • R = DARBUKA</div></div>
 <div class="card"><h2>🎚️ Koneksi Mic / Soundcard</h2><div class="row"><button class="btn green" id="connect">🎤 Hubungkan Mic</button><button class="btn red" id="stop">■ Stop Mic</button><select id="input" style="background:#0a1220;color:#fff;border:1px solid #304564;padding:9px;border-radius:9px;flex:1"></select></div><div style="margin-top:12px"><label class="info">Level Mic</label><div class="meter"><i id="meter"></i></div></div><div class="latency">⚡ LOW LATENCY • L = BASS MIC ASLI • R = DARBUKA</div><div class="info" style="margin-top:8px">Pilih mode NATURAL untuk suara asli mic atau TRIGGER untuk memicu suara JEK dari pukulan mic. Gunakan headphone untuk mencegah feedback.</div></div>
 <div class="card"><h2>🎛️ Mode Bass Mic</h2><div class="modebox"><label for="bassMode"><b>PILIH CARA KERJA BASS</b></label><select id="bassMode"><option value="natural" selected>MIC NATURAL — suara asli mic diproses</option><option value="trigger">TRIGGER — pukulan mic memicu suara JEK</option></select><div class="info" style="margin-top:9px">NATURAL: suara bass asli dari mic keluar melalui EQ, compressor, dan gate. TRIGGER: mic hanya mendeteksi pukulan, lalu memainkan suara JEK aplikasi; suara mic bass langsung dimatikan agar tidak bertumpuk. Pilihan mode dapat diganti kapan saja.</div></div></div>
+<div class="settings-togglebar"><button class="btn blue" id="toggleSettings" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙️ Tampilkan Pengaturan</button><span class="settings-hint">Panel pengaturan disembunyikan agar layar lebih lega</span></div>
+<div id="settingsPanel" hidden>
 <div class="card"><h2>⚙️ Setting Bass — Potensio Terpisah</h2><div class="grid">
 <div class="sectiontag">🎚️ DETEKSI TRIGGER (aktif saat mode TRIGGER)</div>
 <div class="field"><label>Trigger Threshold / Ambang</label><input id="threshold" type="range" min=".0005" max=".2" step=".0005" value=".006"><div class="value" id="thresholdV"></div></div>
@@ -334,7 +435,7 @@ input[type=range]{accent-color:#00e5ff!important}
 <div class="field"><label>Hold Gate (ms)</label><input id="bassGateHold" type="range" min="0" max="1000" step="10" value="180"><div class="value" id="bassGateHoldV"></div></div>
 <div class="field"><label>Bass Mic Gain</label><input id="bassMicGain" type="range" min="0" max="3" step=".01" value="1"><div class="value" id="bassMicGainV"></div></div>
 <div class="field"><label>Low Frequency / Bass Body (Hz)</label><input id="bassLowFreq" type="range" min="40" max="250" step="5" value="110"><div class="value" id="bassLowFreqV"></div></div>
-<div class="field"><label>Trigger Retrigger / Cooldown (ms)</label><input id="cooldown" type="range" min="10" max="250" step="5" value="25"><div class="value" id="cooldownV"></div></div>
+<div class="no-delay">⚡ BASS TRIGGER: TANPA COOLDOWN / DELAY (0 ms) • TRIPEL RESPONSIF</div>
 <div class="sectiontag">🥁 KARAKTER SUARA JEK TRIGGER (aktif saat mode TRIGGER)</div>
 <div class="field"><label>Volume Bass Trigger</label><input id="bassVol" type="range" min="0" max="1.5" step=".01" value=".85"><div class="value" id="bassVolV"></div></div>
 <div class="field"><label>Decay Bass</label><input id="bassDecay" type="range" min=".08" max=".8" step=".01" value=".30"><div class="value" id="bassDecayV"></div></div>
@@ -344,16 +445,27 @@ input[type=range]{accent-color:#00e5ff!important}
 <div class="field"><label>Jek Pitch</label><input id="jekPitch" type="range" min="35" max="160" step="1" value="58"><div class="value" id="jekPitchV"></div></div>
 <div class="field"><label>Jek Tail</label><input id="jekTail" type="range" min=".05" max=".8" step=".01" value=".22"><div class="value" id="jekTailV"></div></div>
 <div class="field"><label>Low Body</label><input id="body" type="range" min="0" max="1" step=".01" value=".80"><div class="value" id="bodyV"></div></div>
-<div class="field"><label>Threshold Darbuka (R)</label><input id="darbukaThreshold" type="range" min=".01" max=".8" step=".005" value=".12"><div class="value" id="darbukaThresholdV"></div></div>
-<div class="field"><label>Cooldown Darbuka (ms)</label><input id="darbukaCooldown" type="range" min="20" max="250" step="5" value="55"><div class="value" id="darbukaCooldownV"></div></div>
+</div>
+<div class="card darbuka-card">
+<h2>🥁 DARBUKA — POTENSIO TERPISAH</h2>
+<p class="darbuka-note">Kontrol Darbuka dipisahkan dari Bass. Pukulan Darbuka tidak memakai cooldown/jeda waktu. Kanal R dipakai bila ada sinyal; mic mono otomatis memakai kanal L. Atur threshold sesuai kekuatan pukulan.</p>
+<div class="no-delay">⚡ DARBUKA: TANPA JEDA / COOLDOWN = 0 ms</div>
+<div class="grid" style="margin-top:12px">
+<div class="sectiontag">🎚️ DETEKSI DARBUKA — KANAL R</div>
+<div class="field"><label>Threshold Darbuka / Ambang Pukulan</label><input id="darbukaThreshold" type="range" min=".0005" max=".8" step=".0005" value=".018"><div class="value" id="darbukaThresholdV"></div></div>
 <div class="field"><label>Volume Darbuka</label><input id="darbukaVol" type="range" min="0" max="1.5" step=".01" value=".95"><div class="value" id="darbukaVolV"></div></div>
 <div class="field"><label>Rolling Darbuka</label><select id="darbukaRolling"><option value="off">OFF</option><option value="on" selected>ON</option></select></div>
+<div class="sectiontag">⚡ ROLLING DARBUKA — TANPA JEDA</div>
 <div class="field"><label>Jumlah Rolling</label><input id="rollingCount" type="range" min="1" max="8" step="1" value="3"><div class="value" id="rollingCountV"></div></div>
-<div class="field"><label>Jarak Rolling (ms)</label><input id="rollingInterval" type="range" min="30" max="500" step="5" value="100"><div class="value" id="rollingIntervalV"></div></div>
+<div class="field"><label>Jarak Rolling</label><input id="rollingInterval" type="range" min="0" max="500" step="1" value="0"><div class="value" id="rollingIntervalV"></div></div>
 <div class="field"><label>Mode Rolling</label><select id="rollingMode"><option value="example" selected>CONTOH FULL</option><option value="hit">HIT DARBUKA</option></select></div>
 <div class="field"><label>Volume Rolling</label><input id="rollingVol" type="range" min="0" max="1.5" step=".01" value=".9"><div class="value" id="rollingVolV"></div></div>
-</div><div class="row" style="margin-top:10px"><button class="btn blue" id="test">🔊 Test Bass</button><button class="btn purple" id="rollDarbuka">🥁 Test Rolling Darbuka</button><button class="btn" id="cal">🎯 Kalibrasi</button></div><div class="savebar"><button class="btn green" id="saveSettings">💾 Simpan Setting</button><button class="btn blue" id="loadSettings">↻ Muat Setting</button><button class="btn purple" id="exportSettings">⬇️ Simpan ke PC/HP</button><button class="btn" id="importSettings">⬆️ Ambil dari PC/HP</button><button class="btn red" id="resetSettings">↺ Reset</button><input id="settingsFile" type="file" accept="application/json,.json" hidden><span class="badge" id="saveStatus">Setting otomatis tersimpan</span></div></div>
-<div class="card"><h2>🥁 Suara Manual</h2><div class="pads"><button class="pad" id="bass"><b>JEK</b><small>Bass / Kick Hadroh</small></button><button class="pad" id="tam"><b>TAM</b><small>Tam Hadroh</small></button><button class="pad" id="darbuka"><b>DARBUKA</b><small>Sample Darbuka • R</small></button></div></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="btn purple" id="darbukaTest">🥁 Test Darbuka</button><button class="btn blue" id="rollDarbuka">⚡ Rolling Darbuka</button></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="btn blue" id="test">🔊 Test Bass</button><button class="btn" id="cal">🎯 Kalibrasi Bass</button></div><div class="savebar"><button class="btn green" id="saveSettings">💾 Simpan Setting</button><button class="btn blue" id="loadSettings">↻ Muat Setting</button><button class="btn purple" id="exportSettings">⬇️ Simpan ke PC/HP</button><button class="btn" id="importSettings">⬆️ Ambil dari PC/HP</button><button class="btn red" id="resetSettings">↺ Reset</button><input id="settingsFile" type="file" accept="application/json,.json" hidden><span class="badge" id="saveStatus">Setting otomatis tersimpan</span></div></div>
+</div>
+<div class="card"><h2>🥁 Suara Manual</h2><div class="pads"><button class="pad" id="bass"><b>JEK</b><small>Bass / Kick Hadroh</small></button><button class="pad" id="tam"><b>TAM</b><small>Tam Hadroh</small></button><button class="pad" id="darbuka"><b>DARBUKA</b><small>Sample Darbuka • TANPA JEDA</small></button></div></div>
 <div class="card"><h2>🌈 Monitor Digital</h2><div class="monitor"><div><div class="info">Status</div><div class="status" id="status">Belum terhubung</div></div><div><div class="info">Bass L</div><div id="hits">0</div></div><div><div class="info">Darbuka R</div><div id="darbukaHits">0</div></div></div></div>
 <div class="card info">Keyboard: <b>1</b> JEK • <b>2</b> TAM • <b>3</b> DARBUKA. Mode NATURAL meneruskan suara mic; mode TRIGGER menjadikan mic sensor pemicu JEK. Gunakan headphone untuk mencegah feedback.</div></div>
 
@@ -361,8 +473,8 @@ input[type=range]{accent-color:#00e5ff!important}
 <audio id="darbukaAudio" preload="auto" src="darbuka-hit.wav"></audio><audio id="rollingAudio" preload="auto" src="darbuka-rolling-example.wav"></audio>
 <script>
 'use strict';
-const $=id=>document.getElementById(id); let ctx=null,master=null,stream=null,source=null,splitter=null,analyserL=null,analyserR=null,raf=null; let lastL=-1e9,lastR=-1e9,prevR=0,bassArmed=true,hits=0,darbukaHits=0; let rollingTimer=null,rollingBusy=false,detectorL=0,detectorR=0; let actualChannels=1; let bassOut=null,bassHP=null,bassShelf=null,bassComp=null,bassGateGain=null,bassGateTimer=0,bassGateOpen=false;
-const controls=['bassMode','threshold','bassSensitivity','bassGate','bassGateAttack','bassGateRelease','bassGateHold','bassMicGain','bassLowFreq','cooldown','bassVol','bassDecay','attack','jekSharp','jekBody','jekPitch','jekTail','body','darbukaThreshold','darbukaCooldown','darbukaVol','rollingCount','rollingInterval','rollingVol','darbukaRolling','rollingMode'];
+const $=id=>document.getElementById(id); let ctx=null,master=null,stream=null,source=null,splitter=null,analyserL=null,analyserR=null,raf=null; let lastL=-1e9,prevR=0,bassArmed=true,darbukaArmed=true,hits=0,darbukaHits=0; let rollingTimer=null,rollingBusy=false,detectorL=0,detectorR=0; let actualChannels=1; let bassOut=null,bassHP=null,bassShelf=null,bassComp=null,bassGateGain=null,bassGateTimer=0,bassGateOpen=false;
+const controls=['bassMode','threshold','bassSensitivity','bassGate','bassGateAttack','bassGateRelease','bassGateHold','bassMicGain','bassLowFreq','bassVol','bassDecay','attack','jekSharp','jekBody','jekPitch','jekTail','body','darbukaThreshold','darbukaVol','rollingCount','rollingInterval','rollingVol','darbukaRolling','rollingMode'];
 function show(){controls.forEach(id=>{const e=$(id);if(!e)return;const v=e.value;const out=$(id+'V');if(!out)return;out.textContent=id==='threshold'||id==='bassGate'?Number(v).toFixed(4):id==='jekPitch'||id==='bassLowFreq'?v+' Hz':id==='jekTail'?v+' s':id.toLowerCase().includes('cooldown')||id.toLowerCase().includes('attack')||id.toLowerCase().includes('release')||id.toLowerCase().includes('hold')?v+' ms':id==='bassSensitivity'?Number(v).toFixed(1)+'x':(id==='rollingCount'?v+'x':id==='rollingInterval'?v+' ms':Math.round(+v*100)+'%')});}
 function saveSettings(auto=false){const data={};controls.forEach(id=>{const e=$(id);if(e)data[id]=e.value;});localStorage.setItem('hadrohMixerSettingsV5',JSON.stringify(data));$('saveStatus').textContent=auto?'✓ Setting tersimpan otomatis':'✓ Setting disimpan';}
 function loadSettings(){try{const d=JSON.parse(localStorage.getItem('hadrohMixerSettingsV5')||'null');if(!d)return;controls.forEach(id=>{if(d[id]!==undefined&&$(id))$(id).value=d[id]});show();$('saveStatus').textContent='✓ Setting dimuat';}catch(e){}}
@@ -400,30 +512,41 @@ async function playLocal(id,vol=1){
 function hitBass(){if(!ctx)return;const t=ctx.currentTime,v=+$('bassVol').value,b=+$('body').value,a=+$('attack').value,d=+$('bassDecay').value,sharp=+$('jekSharp').value,jbody=+$('jekBody').value,pitch=+$('jekPitch').value,tail=+$('jekTail').value;const o=ctx.createOscillator(),g=ctx.createGain(),c=ctx.createOscillator(),cg=ctx.createGain(),click=ctx.createOscillator(),clickg=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(pitch,t);o.frequency.exponentialRampToValueAtTime(Math.max(32,pitch*.68),t+.055);o.frequency.exponentialRampToValueAtTime(42,t+.13);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(Math.max(.0001,.88*v*b*jbody),t+.0012);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.08,d,tail));c.type='triangle';c.frequency.setValueAtTime(1650+700*sharp,t);c.frequency.exponentialRampToValueAtTime(300,t+.018);cg.gain.setValueAtTime(.0001,t);cg.gain.linearRampToValueAtTime(Math.max(.0001,.16*a*v*sharp),t+.00055);cg.gain.exponentialRampToValueAtTime(.001,t+.028);click.type='square';click.frequency.setValueAtTime(2400+1800*sharp,t);click.frequency.exponentialRampToValueAtTime(650,t+.009);clickg.gain.setValueAtTime(.0001,t);clickg.gain.linearRampToValueAtTime(Math.max(.0001,.055*v*sharp),t+.00035);clickg.gain.exponentialRampToValueAtTime(.001,t+.012);o.connect(g).connect(master);c.connect(cg).connect(master);click.connect(clickg).connect(master);o.start();c.start();click.start();o.stop(t+Math.max(.11,d,tail)+.03);c.stop(t+.04);click.stop(t+.018)}
 function hitTam(){if(!ctx)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(205,t);o.frequency.exponentialRampToValueAtTime(112,t+.2);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.6,t+.0015);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(master);o.start();o.stop(t+.48)}
 function hitDarbuka(){playLocal('darbukaAudio',+$('darbukaVol').value)}
-let rollingToken=0,activeRollingSource=null;
+let rollingToken=0,activeRollingSources=[];
 function clearRolling(){
   rollingToken++;
   if(rollingTimer){clearTimeout(rollingTimer);rollingTimer=null}
   rollingBusy=false;
-  if(activeRollingSource){try{activeRollingSource.stop()}catch(e){}activeRollingSource=null}
+  activeRollingSources.forEach(src=>{try{src.stop()}catch(e){}});
+  activeRollingSources=[];
 }
 async function startRolling(){
   clearRolling();
   if($('darbukaRolling').value!=='on') return;
-  const count=Math.max(1,Math.min(8,+$('rollingCount').value));
-  const interval=Math.max(30,+$('rollingInterval').value);
+  const count=Math.max(1,Math.min(8,Math.round(+$('rollingCount').value)));
+  const selectedInterval=Math.max(0,+$('rollingInterval').value);
+  // Nilai 0 tetap menghasilkan pukulan berurutan, bukan menumpuk semua sample di waktu yang sama.
+  const intervalMs=selectedInterval===0?75:selectedInterval;
+  const interval=intervalMs/1000;
   const mode=$('rollingMode').value;
   const kind=mode==='example'?'rolling':'hit';
   const vol=Math.max(0,Math.min(1,+(mode==='example'?$('rollingVol').value:$('darbukaVol').value)));
   rollingBusy=true;const token=rollingToken;
   try{
-    await audio();const buffer=await loadBuffer(kind);let left=count;
-    const playNext=()=>{
-      if(token!==rollingToken||$('darbukaRolling').value!=='on'||left<=0){rollingBusy=false;activeRollingSource=null;return}
-      const src=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=vol;src.buffer=buffer;src.connect(g).connect(master);activeRollingSource=src;left--;
-      src.onended=()=>{if(token!==rollingToken){rollingBusy=false;return}activeRollingSource=null;if(left<=0){rollingBusy=false;return}rollingTimer=setTimeout(playNext,interval)};
-      src.start();
-    };playNext();
+    await audio();const buffer=await loadBuffer(kind);
+    if(token!==rollingToken) return;
+    const startAt=ctx.currentTime+0.015;
+    for(let i=0;i<count;i++){
+      if(token!==rollingToken||$('darbukaRolling').value!=='on') break;
+      const src=ctx.createBufferSource(),g=ctx.createGain();
+      g.gain.value=vol;src.buffer=buffer;src.connect(g).connect(master);
+      activeRollingSources.push(src);
+      src.onended=()=>{activeRollingSources=activeRollingSources.filter(x=>x!==src);if(token===rollingToken&&activeRollingSources.length===0)rollingBusy=false};
+      src.start(startAt+i*interval);
+    }
+    // Status menampilkan jumlah pengulangan yang dijadwalkan; tombol dapat ditekan lagi kapan saja.
+    $('status').textContent='Rolling Darbuka: '+count+' pukulan • jarak '+intervalMs+' ms';
+    if(count===0)rollingBusy=false;
   }catch(e){rollingBusy=false;$('status').textContent='Rolling gagal: '+(e?.message||e)}
 }
 async function connect(){
@@ -468,7 +591,7 @@ function stop(){
   if(source){try{source.disconnect()}catch(e){}source=null}
   [bassHP,bassShelf,bassComp,bassGateGain,bassOut].forEach(n=>{if(n){try{n.disconnect()}catch(e){}}});bassHP=bassShelf=bassComp=bassGateGain=bassOut=null;bassGateOpen=false;bassGateTimer=0;
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  clearRolling(); actualChannels=1; lastL=-1e9;lastR=-1e9;prevR=0;bassArmed=true;detectorL=0;detectorR=0;
+  clearRolling(); actualChannels=1; lastL=-1e9;prevR=0;bassArmed=true;darbukaArmed=true;detectorL=0;detectorR=0;
   if(ctx){try{ctx.close()}catch(e){}}
   ctx=null;master=null;$('status').textContent='Mic berhenti';$('meter').style.width='0%';
 }
@@ -488,17 +611,36 @@ function readDetector(analyser){
 }
 function detectLoop(){
   if(!ctx||!analyserL)return;
-  const L=readDetector(analyserL), R=readDetector(analyserR); detectorL=L.det;detectorR=R.det;
-  const th=Math.max(0.00005,+$('threshold').value), sensitivity=+$('bassSensitivity').value, cd=Math.max(0,+$('cooldown').value)/1000, now=performance.now()/1000;
-  // Dua mode: NATURAL meneruskan suara mic asli; TRIGGER menggunakan mic sebagai sensor pemicu JEK.
+  const L=readDetector(analyserL), R=readDetector(analyserR);
+  detectorL=L.det;detectorR=R.det;
+  const th=Math.max(0.00005,+$('threshold').value), sensitivity=+$('bassSensitivity').value, now=performance.now()/1000;
   const mode=$('bassMode').value;
   const sensed=detectorL*sensitivity;
-  if(bassArmed && sensed>=th && now-lastL>=cd){
+  // BASS TRIGGER TANPA COOLDOWN: setiap pukulan baru langsung diproses.
+  // Hysteresis rendah membuat pukulan rapat/tripel dapat dipisahkan tanpa jeda waktu buatan.
+  if(bassArmed && sensed>=th){
     lastL=now;hits++;bassArmed=false;flash('bass');
     if(mode==='trigger') hitBass();
   }
-  if(sensed<th*.35)bassArmed=true;
-  // Noise gate bekerja pada jalur audio mic, bukan memicu sample. Gate OFF = suara mic lewat alami.
+  // Re-arm segera setelah energi pukulan turun; tidak menunggu timer/cooldown.
+  if(!bassArmed && sensed<=Math.max(0.00008,th*0.52))bassArmed=true;
+
+  // DARBUKA hanya boleh dipicu dari kanal R yang benar-benar terpisah.
+  // Jangan fallback ke kanal L: pada mic mono kanal L adalah sensor Bass,
+  // sehingga fallback tersebut membuat pukulan Bass ikut memainkan sample Darbuka.
+  const dth=Math.max(0.001,+$('darbukaThreshold').value);
+  const hasDedicatedDarbuka=(actualChannels>=2 && detectorR>0.0008);
+  if(hasDedicatedDarbuka){
+    if(darbukaArmed && detectorR>=dth){
+      darbukaHits++;flash('darbuka');hitDarbuka();darbukaArmed=false;
+    }
+    if(detectorR<dth*0.35)darbukaArmed=true;
+  } else {
+    // Mic mono / kanal R tidak tersedia: trigger Darbuka otomatis dinonaktifkan.
+    // Bass tetap memicu JEK saja; Darbuka masih dapat dimainkan dari pad manual.
+    darbukaArmed=true;
+  }
+
   if(bassGateGain && mode==='natural'){
     const gate=+$('bassGate').value, open=gate<=0 || detectorL>=gate;
     if(open){bassGateOpen=true;bassGateTimer=now+(+$('bassGateHold').value/1000);bassGateGain.gain.setTargetAtTime(1,ctx.currentTime,Math.max(.001,+$('bassGateAttack').value/3000));}
@@ -509,7 +651,8 @@ function detectLoop(){
   if(bassShelf)bassShelf.frequency.setTargetAtTime(+$('bassLowFreq').value,ctx.currentTime,.02);
   $('meter').style.width=Math.min(100,Math.max(0,20*Math.log10(Math.max(detectorL,0.00001)/0.00001)))+'%';
   $('hits').textContent=hits;
-  $('status').textContent=`${mode==='trigger'?'TRIGGER JEK':'MIC NATURAL'} • L ${detectorL.toFixed(5)} • DET ${sensed.toFixed(5)} • TH ${th.toFixed(5)}${actualChannels>=2?' • R '+detectorR.toFixed(5):''}`;
+  $('darbukaHits').textContent=darbukaHits;
+  $('status').textContent=`${mode==='trigger'?'TRIGGER JEK':'MIC NATURAL'} • L ${detectorL.toFixed(5)} • DET ${sensed.toFixed(5)} • TH ${th.toFixed(5)}${actualChannels>=2?' • R '+detectorR.toFixed(5):' • MONO / L • DARBUKA AUTO OFF'} • BASS 0ms • TRIPEL READY`; 
   raf=requestAnimationFrame(detectLoop);
 }
 async function devices(){try{const ds=await navigator.mediaDevices.enumerateDevices();$('input').innerHTML='';ds.filter(d=>d.kind==='audioinput').forEach(d=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||'Mic / Soundcard';$('input').appendChild(o)})}catch(e){}}
@@ -542,7 +685,25 @@ async function devices(){try{const ds=await navigator.mediaDevices.enumerateDevi
   });
 })();
 
-$('connect').onclick=connect;$('stop').onclick=stop;$('bass').onclick=async()=>{await audio();hitBass();flash('bass')};$('tam').onclick=async()=>{await audio();hitTam();flash('tam')};$('darbuka').onclick=async()=>{await audio();hitDarbuka();flash('darbuka');$('status').textContent='DARBUKA manual aktif'};$('test').onclick=async()=>{await audio();hitBass();flash('bass')};$('rollDarbuka').onclick=async()=>{await audio();startRolling();$('status').textContent='Rolling Darbuka aktif'};$('cal').onclick=()=>{if(!analyserL){$('status').textContent='Hubungkan mic dulu';return} let samples=[];for(let i=0;i<10;i++)samples.push(readDetector(analyserL).det);const avg=samples.reduce((a,b)=>a+b,0)/samples.length;const th=Math.max(0.00005,Math.min(0.2,avg*4));$('threshold').value=th.toFixed(5);show();saveSettings(false);$('status').textContent='Kalibrasi selesai • Threshold '+th.toFixed(5)};$('darbukaRolling').onchange=()=>{if($('darbukaRolling').value==='off')clearRolling()};
+
+// Show/hide all detailed Bass and Darbuka settings to keep the main screen compact.
+(function initSettingsToggle(){
+  const panel=document.getElementById('settingsPanel');
+  const button=document.getElementById('toggleSettings');
+  if(!panel||!button)return;
+  panel.hidden=true;
+  button.setAttribute('aria-expanded','false');
+  button.addEventListener('click',()=>{
+    const willShow=panel.hidden;
+    panel.hidden=!willShow;
+    button.setAttribute('aria-expanded',String(willShow));
+    button.textContent=willShow?'✖ Sembunyikan Pengaturan':'⚙️ Tampilkan Pengaturan';
+    const hint=document.querySelector('.settings-hint');
+    if(hint)hint.textContent=willShow?'Pengaturan Bass dan Darbuka sedang ditampilkan':'Panel pengaturan disembunyikan agar layar lebih lega';
+  });
+})();
+
+$('connect').onclick=connect;$('stop').onclick=stop;$('bass').onclick=async()=>{await audio();hitBass();flash('bass')};$('tam').onclick=async()=>{await audio();hitTam();flash('tam')};$('darbukaTest').onclick=async()=>{await audio();hitDarbuka();flash('darbuka');$('status').textContent='DARBUKA manual aktif — 0 ms'};$('test').onclick=async()=>{await audio();hitBass();flash('bass')};$('rollDarbuka').onclick=async()=>{await audio();startRolling();$('status').textContent='Rolling Darbuka aktif'};$('cal').onclick=()=>{if(!analyserL){$('status').textContent='Hubungkan mic dulu';return} let samples=[];for(let i=0;i<10;i++)samples.push(readDetector(analyserL).det);const avg=samples.reduce((a,b)=>a+b,0)/samples.length;const th=Math.max(0.00005,Math.min(0.2,avg*4));$('threshold').value=th.toFixed(5);show();saveSettings(false);$('status').textContent='Kalibrasi selesai • Threshold '+th.toFixed(5)};$('darbukaRolling').onchange=()=>{if($('darbukaRolling').value==='off')clearRolling()};
 $('bassMode').onchange=()=>{if(bassOut)bassOut.gain.setTargetAtTime($('bassMode').value==='natural'?+$('bassMicGain').value:0,ctx.currentTime,.008);$('status').textContent=$('bassMode').value==='trigger'?'MODE TRIGGER: pukulan mic memicu JEK':'MODE NATURAL: suara asli mic diproses';saveSettings(true)};
 document.addEventListener('keydown',async e=>{if(e.repeat)return;if(e.key==='1'){await audio();hitBass();flash('bass')}if(e.key==='2'){await audio();hitTam();flash('tam')}if(e.key==='3'){await audio();hitDarbuka();flash('darbuka')}});devices();
 </script><footer class="copyright">© 2026 <strong>Powered @bayuprojectone</strong></footer>
